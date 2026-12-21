@@ -124,7 +124,9 @@ void ribi::QtFunctionPlotterPlot2dDialog::OnAnyChange() noexcept
 
   //Plot
   #if QWT_VERSION >= 0x060100 || !WIN32
-  m_curve->setData(new QwtPointArrayData(&v_x[0],&v_y[0],v_y.size()));
+  //Use QVector, as an empty std::vector has no data to point to
+  m_curve->setData(new QwtPointArrayData(
+    QVector<double>(v_x.begin(), v_x.end()), QVector<double>(v_y.begin(), v_y.end())));
   #else
   m_curve->setData(&v_x[0],&v_y[0],v_y.size());
   #endif
